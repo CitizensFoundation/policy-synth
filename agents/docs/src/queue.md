@@ -1,6 +1,6 @@
 # Logger Configuration
 
-This module sets up a logger using the `winston` library and handles uncaught exceptions and unhandled promise rejections. It also imports agents for smarter crowdsourcing.
+This module sets up a logger using the `winston` library and handles uncaught exceptions and unhandled promise rejections.
 
 ## Properties
 
@@ -18,10 +18,6 @@ This module sets up a logger using the `winston` library and handles uncaught ex
 
 ```typescript
 import winston from 'winston';
-
-import './smarterCrowdsourcing/agents/problems/problemsAgent.js'
-import './smarterCrowdsourcing/agents/solutions/solutionsWebResearch.js'
-import './smarterCrowdsourcing/agents/policies/policies.js'
 
 const logger = winston.createLogger({
   level: process.env.WORKER_LOG_LEVEL || 'debug',
@@ -52,8 +48,6 @@ export { logger };
 - **Logger Configuration**: The logger is configured using the `winston` library. The log level is set based on the `WORKER_LOG_LEVEL` environment variable, defaulting to 'debug' if not set. The log format is JSON, and logs are output to the console with colorization and a simple format.
 
 - **Error Handling**: The module sets up listeners for `uncaughtException` and `unhandledRejection` events to log errors using the configured logger.
-
-- **Agent Imports**: The module imports agents for smarter crowdsourcing, including problem agents, solution web research agents, and policy agents. These imports ensure that the agents are available for use within the application.
 
 ### Usage
 
