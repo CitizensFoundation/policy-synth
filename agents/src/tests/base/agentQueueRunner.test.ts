@@ -461,7 +461,7 @@ describe("PolicySynthAgentQueue", () => {
     process.env.REDIS_URL = "rediss://h:secret@localhost:6380";
     const queue = new RealInitQueue();
     assert.equal(queue.redisClient.options.lazyConnect, true);
-    assert.equal(queue.redisClient.options.tls?.rejectUnauthorized, false);
+    assert.deepEqual(queue.redisClient.options.tls, { rejectUnauthorized: false });
     queue.redisClient.emit("error", new Error("redis test error"));
     queue.redisClient.emit("connect");
     queue.redisClient.emit("reconnecting");
