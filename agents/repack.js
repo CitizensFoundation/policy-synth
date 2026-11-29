@@ -3,7 +3,6 @@ import path from 'path';
 import * as tar from 'tar';
 import os from 'os';
 import { fileURLToPath } from 'url';
-import { promisify } from 'util';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -16,12 +15,12 @@ const repackPackage = async () => {
     const packageName = `${safePackageName}-${packageJson.version}.tgz`;
 
     // Create temporary directories
-    const tmpDir = path.join(os.tmpdir(), `pck${Math.floor(Math.random() * 10000)}`);
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pck-'));
     const newDir = path.join(tmpDir, 'package');
     fs.mkdirSync(newDir, { recursive: true });
 
     // Extract the original package
-    await promisify(tar.x)({ file: packageName, C: tmpDir });
+    await tar.extract({ file: packageName, cwd: tmpDir });
 
     // Function to recursively move files
     const moveAndRemove = (srcPath, destPath) => {
@@ -48,11 +47,11 @@ const repackPackage = async () => {
 
     // Create a new tarball from 'new-folder'
     const newPackageName = path.join(tmpDir, `${safePackageName}-${packageJson.version}.tgz`);
-    await promisify(tar.c)(
+    await tar.create(
         {
             gzip: true,
             file: newPackageName,
-            C: tmpDir,
+            cwd: tmpDir,
         },
         ['package']
     );
@@ -67,4 +66,4 @@ const repackPackage = async () => {
     console.log(`New tarball: ${newPackageName.replace("-new", "")}`);
 };
 
-repackPackage().catch(console.error);
+await repackPackage();
