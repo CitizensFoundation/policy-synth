@@ -4,6 +4,7 @@ import {
 } from "./firecrawlSearchApi.js";
 import { BingSearchApi } from "./bingSearchApi.js";
 import { KeenableSearchApi } from "./keenableSearchApi.js";
+import { ParallelSearchApi } from "./parallelSearchApi.js";
 import { GoogleSearchApi } from "./googleSearchApi.js";
 import { PolicySynthAgentBase } from "../base/agentBase.js";
 
@@ -15,9 +16,11 @@ export class BaseSearchWebAgent extends PolicySynthAgentBase {
   async callSearchApi(
     query: string,
     numberOfResults: number,
-    options: PsSearchOptions = {},
+    options: PsSearchOptions & { signal?: AbortSignal } = {},
   ): Promise<PsSearchResultItem[]> {
     const provider = selectSearchProvider();
+    if (provider === "parallel")
+      return new ParallelSearchApi().search(query, numberOfResults, options);
     if (provider === "firecrawl")
       return this.firecrawlSearchApi.search(query, numberOfResults, options);
     if (provider === "keenable")
@@ -31,7 +34,7 @@ export class BaseSearchWebAgent extends PolicySynthAgentBase {
     queriesToSearch: string[],
     id: string,
     numberOfResults: number = 10,
-    options: PsSearchOptions = {},
+    options: PsSearchOptions & { signal?: AbortSignal } = {},
   ) {
     let searchResults: PsSearchResultItem[] = [];
 
