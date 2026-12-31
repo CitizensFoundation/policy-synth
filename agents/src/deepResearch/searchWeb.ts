@@ -3,11 +3,13 @@ import {
   selectSearchProvider,
 } from "./firecrawlSearchApi.js";
 import { BingSearchApi } from "./bingSearchApi.js";
+import { KeenableSearchApi } from "./keenableSearchApi.js";
 import { GoogleSearchApi } from "./googleSearchApi.js";
 import { PolicySynthAgentBase } from "../base/agentBase.js";
 
 export class BaseSearchWebAgent extends PolicySynthAgentBase {
   readonly firecrawlSearchApi = new FirecrawlSearchApi();
+  readonly keenableSearchApi = new KeenableSearchApi();
   seenUrls: Map<string, Set<string>> = new Map();
 
   async callSearchApi(
@@ -18,6 +20,8 @@ export class BaseSearchWebAgent extends PolicySynthAgentBase {
     const provider = selectSearchProvider();
     if (provider === "firecrawl")
       return this.firecrawlSearchApi.search(query, numberOfResults, options);
+    if (provider === "keenable")
+      return this.keenableSearchApi.search(query, numberOfResults, options);
     if (provider === "google")
       return new GoogleSearchApi().search(query, numberOfResults, options);
     return new BingSearchApi().search(query, numberOfResults, options);

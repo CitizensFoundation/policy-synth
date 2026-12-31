@@ -187,11 +187,12 @@ export class FirecrawlSearchApi {
 /** Preserve existing automatic priority, with an explicit provider override. */
 export function selectSearchProvider(
   env: NodeJS.ProcessEnv = process.env,
-): "google" | "bing" | "firecrawl" {
+): "google" | "bing" | "firecrawl" | "keenable" {
   const available = {
     google: !!(env.GOOGLE_SEARCH_API_KEY && env.GOOGLE_SEARCH_API_CX_ID),
     bing: !!env.AZURE_BING_SEARCH_KEY,
     firecrawl: !!env.FIRECRAWL_API_KEY,
+    keenable: !!env.KEENABLE_API_KEY,
   };
   const requested = env.PS_SEARCH_PROVIDER;
   if (requested) {
@@ -199,10 +200,13 @@ export function selectSearchProvider(
       !(
         requested === "google" ||
         requested === "bing" ||
-        requested === "firecrawl"
+        requested === "firecrawl" ||
+        requested === "keenable"
       )
     )
-      throw new Error("PS_SEARCH_PROVIDER must be google, bing or firecrawl");
+      throw new Error(
+        "PS_SEARCH_PROVIDER must be google, bing, firecrawl or keenable",
+      );
     if (!available[requested])
       throw new Error(
         `Missing credentials for selected search provider: ${requested}`,
