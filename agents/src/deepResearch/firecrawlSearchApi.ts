@@ -187,7 +187,7 @@ export class FirecrawlSearchApi {
 /** Preserve existing automatic priority, with an explicit provider override. */
 export function selectSearchProvider(
   env: NodeJS.ProcessEnv = process.env,
-): "google" | "bing" | "firecrawl" | "keenable" {
+): "google" | "bing" | "firecrawl" | "keenable" | "parallel" {
   const available = {
     google: !!(env.GOOGLE_SEARCH_API_KEY && env.GOOGLE_SEARCH_API_CX_ID),
     bing: !!env.AZURE_BING_SEARCH_KEY,
@@ -195,6 +195,7 @@ export function selectSearchProvider(
     keenable: !!env.KEENABLE_API_KEY,
   };
   const requested = env.PS_SEARCH_PROVIDER;
+  if (requested === "parallel") return requested;
   if (requested) {
     if (
       !(
@@ -205,7 +206,7 @@ export function selectSearchProvider(
       )
     )
       throw new Error(
-        "PS_SEARCH_PROVIDER must be google, bing, firecrawl or keenable",
+        "PS_SEARCH_PROVIDER must be google, bing, firecrawl, keenable or parallel",
       );
     if (!available[requested])
       throw new Error(

@@ -27,3 +27,20 @@ To get started with `@policysynth/agents`, install the package using npm:
 ```bash
 npm install @policysynth/agents
 ```
+
+## Optional Parallel web search
+
+Set `PS_SEARCH_PROVIDER=parallel` in the agents environment and restart to use
+[Parallel web search](https://docs.parallel.ai/integrations/mcp/quickstart)
+in `BaseSearchWebAgent`. Each search sends the query to Parallel and identifies
+the package as `policysynth-agents/<version>` for aggregate usage measurement.
+Keep sensitive information out of queries.
+
+Anonymous search is free and rate limited. It uses no key or sign-in and
+never retries or switches to a paid provider. Date filters and sorting are
+unsupported and fail before sending a query. This setting does not enable
+page fetching or change the AI search dispatcher.
+
+Restore your previous setting or unset the variable and restart. Automatic
+selection still tries Google, Bing and Firecrawl in order and requires a key.
+Keenable remains an explicit choice with its own key.
